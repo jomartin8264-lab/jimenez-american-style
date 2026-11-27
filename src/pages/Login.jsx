@@ -37,9 +37,24 @@ const Login = () => {
     if (isPos && isFresh && !initialLogoutDoneRef.current) {
       initialLogoutDoneRef.current = true;
       sessionStorage.removeItem('alina_pos_authenticated');
+      setEmail('');
+      setPassword('');
       logout().catch(console.error);
     }
   }, [isPos, isFresh, logout]);
+
+  // Asegurar que en modo Punto de Venta las casillas inicien 100% limpias sin autollenado
+  useEffect(() => {
+    if (isPos) {
+      setEmail('');
+      setPassword('');
+      const timer = setTimeout(() => {
+        setEmail('');
+        setPassword('');
+      }, 80);
+      return () => clearTimeout(timer);
+    }
+  }, [isPos]);
 
   // Si ya se autenticó en esta misma sesión de ventana, permitir paso directo
   useEffect(() => {
@@ -147,7 +162,11 @@ const Login = () => {
           {error && <div className="alert alert-error" style={{ color: '#ff4d4d', marginBottom: '1rem', backgroundColor: 'rgba(255, 77, 77, 0.1)', padding: '10px', borderRadius: '4px' }}>{error}</div>}
           {message && <div className="alert alert-success" style={{ color: '#4caf50', marginBottom: '1rem', backgroundColor: 'rgba(76, 175, 80, 0.1)', padding: '10px', borderRadius: '4px' }}>{message}</div>}
 
-          <form onSubmit={handleSubmit} className="auth-form">
+          <form onSubmit={handleSubmit} className="auth-form" autoComplete="off">
+            {/* Señuelos ocultos para neutralizar el autocompletado automático de Chrome/Edge */}
+            <input type="text" name="fake_anti_autofill_usr" style={{ display: 'none' }} tabIndex={-1} autoComplete="off" />
+            <input type="password" name="fake_anti_autofill_pwd" style={{ display: 'none' }} tabIndex={-1} autoComplete="off" />
+
             {!isLogin && (
               <>
                 <div className="form-group">
@@ -172,8 +191,10 @@ const Login = () => {
             <div className="form-group">
               <label>Correo Electrónico *</label>
               <input 
-                type="email" 
+                type={isPos ? "text" : "email"} 
                 required 
+                name={isPos ? "alina_cashier_id" : "email"}
+                autoComplete="off"
                 value={email} 
                 onChange={(e) => setEmail(e.target.value)} 
                 className="input-field"
@@ -187,6 +208,8 @@ const Login = () => {
               <input 
                 type="password" 
                 required 
+                name={isPos ? "alina_cashier_pin" : "password"}
+                autoComplete="new-password"
                 value={password} 
                 onChange={(e) => setPassword(e.target.value)} 
                 className="input-field"
