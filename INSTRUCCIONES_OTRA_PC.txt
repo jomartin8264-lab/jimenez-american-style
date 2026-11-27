@@ -1,0 +1,82 @@
+================================================================================
+  GUÍA PASO A PASO: CÓMO INSTALAR Y EJECUTAR EL PUNTO DE VENTA EN OTRA COMPUTADORA
+  Tienda Alina • Jiménez American Style
+================================================================================
+
+Sigue estos sencillos pasos para llevarte el sistema y usarlo como aplicación
+autónoma en cualquier otra computadora (PC de mostrador, laptop o PC de casa).
+
+--------------------------------------------------------------------------------
+PASO 1: COPIAR LA CARPETA A TU MEMORIA USB
+--------------------------------------------------------------------------------
+1. Conecta tu memoria USB a esta computadora.
+2. Copia la carpeta completa: "pagina web alina" a tu memoria USB.
+
+* CONSEJO PRO PARA COPIAR RÁPIDO:
+  La subcarpeta "node_modules" contiene miles de archivos pequeños que pueden
+  tardar varios minutos en copiarse. Si deseas que la copia a la USB tarde solo
+  10 segundos:
+  - Puedes omitir o no copiar la carpeta "node_modules".
+  - Todos los demás archivos sí cópialos completos (en el Paso 4 los restauras
+    en 1 minuto con un solo comando).
+  - Si tienes paciencia o tu USB es rápida, puedes copiar toda la carpeta tal cual.
+
+--------------------------------------------------------------------------------
+PASO 2: PEGAR LA CARPETA EN LA OTRA COMPUTADORA
+--------------------------------------------------------------------------------
+1. Conecta tu memoria USB en la otra computadora.
+2. Pega la carpeta "pagina web alina" en tu Escritorio o en "C:\".
+
+--------------------------------------------------------------------------------
+PASO 3: INSTALAR NODE.JS EN LA OTRA COMPUTADORA (Solo se hace una sola vez)
+--------------------------------------------------------------------------------
+El sistema necesita Node.js para ejecutar el servidor local ultra rápido.
+1. Abre el navegador de internet en la otra PC y entra a:
+   https://nodejs.org
+2. Descarga la versión recomendada (botón verde que dice "LTS").
+3. Ejecuta el archivo descargado e instálalo dando clic en:
+   "Next -> Next -> Next -> Install -> Finish".
+
+--------------------------------------------------------------------------------
+PASO 4: ACTIVAR DEPENDENCIAS (Solo si no copiaste la carpeta node_modules)
+--------------------------------------------------------------------------------
+* Si copiaste la carpeta completa con todo y "node_modules", salta al PASO 5.
+* Si omitiste "node_modules":
+  1. Entra a la carpeta "pagina web alina" en la otra PC.
+  2. Haz clic en la barra de direcciones superior de la carpeta, escribe:
+     cmd
+     y presiona Enter (se abrirá una ventana negra en esa carpeta).
+  3. Escribe el siguiente comando y presiona Enter:
+     npm install
+  4. Espera 1 minuto a que termine de descargar los paquetes y cierra la ventana.
+
+--------------------------------------------------------------------------------
+PASO 5: CREAR EL ACCESO DIRECTO CON EL LOGO OFICIAL
+--------------------------------------------------------------------------------
+1. Dentro de la carpeta "pagina web alina", busca el archivo llamado:
+   "Crear-Acceso-Directo.bat"
+2. Haz doble clic sobre él.
+3. El programa detectará la ruta de la nueva computadora y creará de inmediato
+   en el Escritorio de Windows el icono oficial:
+   "Punto de Venta Alina" (con el logo dorado y negro de la boutique).
+
+--------------------------------------------------------------------------------
+PASO 6: ¡LISTO! ABRIR EL PUNTO DE VENTA
+--------------------------------------------------------------------------------
+1. Ve a tu Escritorio y haz doble clic en el nuevo icono:
+   "Punto de Venta Alina"
+2. Se abrirá la aplicación en modo ventana limpia (sin barras de navegador).
+3. Ingresa por primera vez con tus credenciales autorizadas
+   (ej. jomartin8264@gmail.com).
+4. El sistema guardará la sesión para que en los siguientes días abra directo a
+   la pantalla de caja y cobro rápido.
+
+--------------------------------------------------------------------------------
+NOTAS IMPORTANTES Y SINCRONIZACIÓN EN VIVO:
+--------------------------------------------------------------------------------
+* Todo el catálogo de prendas, existencias, ventas y folios de tickets están
+  conectados en la nube con Google Firebase.
+* Cualquier venta que cobres o prenda que des de alta en la PC 1 se reflejará
+  al segundo exacto en la PC 2 y en los celulares de los administradores.
+* Ambas computadoras pueden trabajar al mismo tiempo sin riesgo de empalmes.
+================================================================================
