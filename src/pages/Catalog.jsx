@@ -83,9 +83,11 @@ const Catalog = () => {
                 padding: '0.6rem 2rem', 
                 borderRadius: '50px',
                 fontSize: '0.9rem',
-                backgroundColor: selectedCategory === cat ? 'var(--color-primary)' : 'rgba(255,255,255,0.05)',
-                color: selectedCategory === cat ? 'black' : 'white',
-                border: selectedCategory === cat ? 'none' : '1px solid rgba(255,255,255,0.1)',
+                backgroundColor: selectedCategory === cat ? 'var(--color-secondary)' : 'var(--color-surface)',
+                color: selectedCategory === cat ? '#000000' : 'var(--color-text)',
+                border: selectedCategory === cat ? 'none' : '1px solid var(--color-border)',
+                fontWeight: selectedCategory === cat ? '700' : '500',
+                boxShadow: selectedCategory === cat ? '0 4px 12px rgba(197, 168, 92, 0.3)' : 'var(--shadow-sm)',
                 transition: 'all 0.3s ease',
                 cursor: 'pointer'
               }}

@@ -531,7 +531,7 @@ const Admin = () => {
                   className="btn btn-primary"
                   style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', padding: '0.75rem 1.25rem', backgroundColor: '#38bdf8', color: '#0f172a', fontWeight: 'bold' }}
                 >
-                  🏪 Abrir Punto de Venta (Mostrador)
+                  🛍️ Abrir Punto de Venta (Mostrador)
                 </button>
               )}
             </div>

@@ -1,9 +1,16 @@
 import React, { useState, useEffect } from 'react';
+import { useLocation } from 'react-router-dom';
 import { doc, getDoc } from 'firebase/firestore';
 import { db } from '../firebase';
 
 const WhatsAppButton = () => {
   const [phone, setPhone] = useState("52311109081"); // Updated temporary default number
+  const location = useLocation();
+
+  // No mostrar el botón flotante de WhatsApp en el Punto de Venta ni en el acceso de caja
+  if (location.pathname === '/pos' || (location.pathname === '/login' && location.search.includes('pos=1'))) {
+    return null;
+  }
 
   useEffect(() => {
     const fetchPhone = async () => {

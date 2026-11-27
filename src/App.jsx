@@ -27,8 +27,8 @@ function App() {
               <Route path="/login" element={<Login />} />
             </Routes>
           </div>
+          <WhatsAppButton />
         </BrowserRouter>
-        <WhatsAppButton />
       </CartProvider>
     </AuthProvider>
   );

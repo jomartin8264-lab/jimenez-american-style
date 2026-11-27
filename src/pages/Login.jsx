@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useAuth } from '../contexts/AuthContext';
 import { useNavigate, useSearchParams } from 'react-router-dom';
+import { ShoppingBag } from 'lucide-react';
 import Navbar from '../components/Navbar';
 import './Auth.css';
 import useSEO from '../hooks/useSEO';
@@ -8,10 +9,9 @@ import useSEO from '../hooks/useSEO';
 const Login = () => {
   const [searchParams] = useSearchParams();
   const isPos = searchParams.get('pos') === '1' || searchParams.get('redirect') === 'pos';
-  const isFresh = searchParams.get('fresh') === '1';
 
   useSEO({
-    title: isPos ? 'Punto de Venta • Iniciar Turno - Tienda Alina' : 'Iniciar Sesión / Registro - Jiménez American Style',
+    title: isPos ? 'Punto de Venta • Tienda Alina' : 'Iniciar Sesión / Registro - Jiménez American Style',
     description: 'Acceso seguro al sistema de punto de venta y tienda de ropa Alina.'
   });
   const [isLogin, setIsLogin] = useState(true);
@@ -26,19 +26,16 @@ const Login = () => {
   const [message, setMessage] = useState('');
   const [loading, setLoading] = useState(false);
   
-  const { currentUser, login, signup, resetPassword, logout } = useAuth();
+  const { currentUser, login, signup, resetPassword } = useAuth();
   const navigate = useNavigate();
 
-  // Si se abre desde el acceso directo del POS (fresh=1), forzar cierre de sesión residual
-  // para que siempre solicite credenciales al empleado o administrador que toma el equipo
+  // Si ya hay sesión iniciada en este equipo y venimos en modo POS, entrar directo al Punto de Venta
   const isLoggingInRef = useRef(false);
-  const initialLogoutAttemptedRef = useRef(false);
   useEffect(() => {
-    if (isPos && isFresh && !initialLogoutAttemptedRef.current && !isLoggingInRef.current) {
-      initialLogoutAttemptedRef.current = true;
-      logout().catch(console.error);
+    if (isPos && currentUser && !isLoggingInRef.current) {
+      navigate('/pos', { replace: true });
     }
-  }, [isPos, isFresh, logout]);
+  }, [isPos, currentUser, navigate]);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -67,7 +64,6 @@ const Login = () => {
       }
       // Redirigir al POS si venía en modo punto de venta, o al inicio web
       if (isPos) {
-        sessionStorage.setItem('alina_pos_authenticated', '1');
         navigate('/pos');
       } else {
         navigate('/');
@@ -106,23 +102,35 @@ const Login = () => {
         <div className={`auth-card glass ${!isLogin ? 'register-mode' : ''}`} style={{ maxWidth: '440px', width: '100%', border: isPos ? '1px solid rgba(16, 185, 129, 0.3)' : undefined }}>
           {isPos && (
             <div style={{ textAlign: 'center', marginBottom: '1.25rem' }}>
-              <span style={{ fontSize: '2.5rem' }}>🏪</span>
-              <h1 style={{ fontSize: '1.4rem', fontWeight: 800, color: '#f8fafc', margin: '0.4rem 0 0.2rem 0' }}>
+              <div style={{
+                width: '64px',
+                height: '64px',
+                margin: '0 auto 0.75rem auto',
+                borderRadius: '50%',
+                background: 'linear-gradient(135deg, #059669 0%, #10b981 100%)',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                boxShadow: '0 6px 20px rgba(16, 185, 129, 0.35)'
+              }}>
+                <ShoppingBag size={30} color="#ffffff" />
+              </div>
+              <h1 style={{ fontSize: '1.35rem', fontWeight: 800, color: 'var(--color-text)', margin: '0.4rem 0 0.2rem 0', fontFamily: 'Outfit' }}>
                 PUNTO DE VENTA • ALINA
               </h1>
-              <p style={{ fontSize: '0.82rem', color: '#94a3b8', margin: 0 }}>
-                Control de Turnos y Mostrador
+              <p style={{ fontSize: '0.85rem', color: 'var(--color-text-light)', margin: 0 }}>
+                Control de Mostrador y Caja
               </p>
             </div>
           )}
-          <h2 className="auth-title" style={{ fontSize: isPos ? '1.15rem' : undefined, marginTop: isPos ? '0.5rem' : undefined }}>
+          <h2 className="auth-title" style={{ fontSize: isPos ? '1.15rem' : undefined, marginTop: isPos ? '0.5rem' : undefined, color: 'var(--color-text)' }}>
             {isPos 
-              ? 'Acceso de Cajero / Empleado' 
+              ? 'Acceso de Personal' 
               : (isLogin ? 'Identifícate' : 'Crear una cuenta')}
           </h2>
           {isPos && (
-            <p style={{ textAlign: 'center', marginBottom: '1.2rem', fontSize: '0.85rem', color: '#cbd5e1' }}>
-              Ingresa con tu correo y contraseña para tomar el equipo y abrir tu turno.
+            <p style={{ textAlign: 'center', marginBottom: '1.2rem', fontSize: '0.85rem', color: 'var(--color-text-light)' }}>
+              Ingresa con tus credenciales de tienda para abrir el Punto de Venta.
             </p>
           )}
           {!isPos && !isLogin && <p style={{textAlign: 'center', marginBottom: '1.5rem', fontSize: '0.9rem'}}>¡Únete para comprar de manera exclusiva!</p>}

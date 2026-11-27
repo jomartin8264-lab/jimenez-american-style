@@ -382,6 +382,12 @@ Resuelve la velocidad de captura diferenciando las necesidades de mostrador vs t
   2. **Dimensiones Físicas Exactas por Hoja (`215.9 mm × 279.4 mm`):** Cada página `.batch-print-page` se dimensiona al 100% de la hoja Carta con `page-break-before: always` y `page-break-after: always`.
   3. **Calibración Antidesborde:** Cada fila se redujo a 54 mm de alto con logo de 20 mm y código de 10 mm, y se asignaron 24 mm de margen vertical seguro (superior e inferior). De esta manera, el cuarto renglón queda 100% dentro del área segura de la impresora y cada página contiene matemáticamente 16 etiquetas sin desbordes ni encimados.
 
+### P. Persistencia de Sesión en POS, Iconografía Boutique y Lookbook de Ropa
+* **Apertura Directa del POS (`Iniciar-POS.bat` / `server.cjs`):** Se corrigió la ruta de inicio para apuntar directamente a `/pos` en lugar de `/login?pos=1&fresh=1`. Se eliminó el cierre forzado de sesión (`sessionStorage` y `logout()`) que obligaba al cajero a escribir correo y contraseña cada vez que abría el programa. Si el usuario ya está autenticado en la computadora, el Punto de Venta se abre inmediatamente.
+* **Iconografía de Boutique de Ropa:** Se reemplazó el favicon predeterminado de Vite (el rayo morado) y el emoji de tienda de conveniencia `🏪` (24 horas) por un elegante emblema vectorial dorado de perchero de boutique (`public/favicon.svg`), que ahora viste la pestaña del navegador, la ventana de escritorio y la barra de tareas. En el acceso de personal se integró una insignia de bolsa de compras de moda (`ShoppingBag`).
+* **Galería Lookbook con Prendas y Outfits de Ropa:** Se sustituyeron las fotografías repetidas del retrato femenino por 5 fotografías profesionales editoriales de ropa, atuendos y exhibidores de boutique ("Estilo Casual", "Urban Chic", "Moda Americana", "Colección Exclusiva" y "Estilo Sofisticado") con la paleta de colores de la tienda (oro cálido, negro y camel).
+* **Corrección de Contraste y Botón Flotante:** Se corrigió el contraste en modo claro de los textos de acceso, botones de categoría en el catálogo y se ocultó el botón flotante de WhatsApp en el Punto de Venta para no obstruir las acciones de caja.
+
 ---
 
 ## 📋 5. Comandos y Flujos de Trabajo Frecuentes

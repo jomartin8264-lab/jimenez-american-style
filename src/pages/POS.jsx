@@ -203,16 +203,12 @@ export default function POS() {
   useEffect(() => {
     const checkAuthAndRoles = async () => {
       if (!currentUser) {
-        navigate('/login?pos=1&fresh=1');
+        navigate('/login?pos=1');
         return;
       }
 
       // Protección de terminal: Requerir autenticación explícita en cada apertura de ventana
-      if (!sessionStorage.getItem('alina_pos_authenticated')) {
-        await logout();
-        navigate('/login?pos=1&fresh=1');
-        return;
-      }
+      
       try {
         const currentEmail = currentUser.email?.toLowerCase();
 
@@ -4670,7 +4666,7 @@ export default function POS() {
 
             {/* EMPRESA Y CONTACTO */}
             <div style={{ background: '#1e293b', border: '1px solid #334155', borderRadius: '12px', padding: '1.5rem' }}>
-              <h3 style={{ margin: '0 0 1rem 0', fontSize: '1.1rem' }}>🏪 Empresa y Contacto</h3>
+              <h3 style={{ margin: '0 0 1rem 0', fontSize: '1.1rem' }}>✨ Boutique y Contacto</h3>
               <form onSubmit={handleSaveStoreInfo} style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
                 <div>
                   <label style={{ display: 'block', fontSize: '0.8rem', color: '#94a3b8', marginBottom: '0.3rem' }}>Descripción de Nosotros</label>

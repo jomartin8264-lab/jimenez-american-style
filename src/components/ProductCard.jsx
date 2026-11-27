@@ -72,7 +72,7 @@ const ProductCard = ({ product }) => {
             </div>
           </div>
           {effectiveStock <= 0 && product.stock > 0 && (
-            <div className="stock-badge" style={{ backgroundColor: 'var(--color-primary)', color: 'black' }}>En tu Carrito</div>
+            <div className="stock-badge" style={{ backgroundColor: 'var(--color-secondary)', color: '#000000', fontWeight: 'bold' }}>En tu Carrito</div>
           )}
           {product.stock <= 0 && (
             <div className="stock-badge out-of-stock">Agotado</div>

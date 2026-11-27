@@ -118,7 +118,7 @@ const Navbar = () => {
               }}
               title="Punto de venta y mostrador"
             >
-              🏪 PUNTO DE VENTA
+              <ShoppingBag size={18} /> PUNTO DE VENTA
             </Link>
           )}
         </div>

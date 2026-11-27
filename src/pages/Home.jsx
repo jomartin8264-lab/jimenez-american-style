@@ -72,11 +72,11 @@ const Home = () => {
               WebkitOverflowScrolling: 'touch'
             }}>
               {[
-                { src: '/images/alina1.JPG', title: 'Estilo Casual', tag: 'Dama' },
-                { src: '/images/alina2.JPG', title: 'Urban Chic', tag: 'Dama' },
-                { src: '/images/alina3.JPG', title: 'Moda Americana', tag: 'Tendencia' },
-                { src: '/images/alina 4.JPG', title: 'Colección Exclusiva', tag: 'Premium' },
-                { src: '/images/alina5.JPG', title: 'Estilo Sofisticado', tag: 'Elegancia' },
+                { src: '/images/lookbook_casual.jpg', title: 'Estilo Casual', tag: 'Dama' },
+                { src: '/images/lookbook_urbanchic.jpg', title: 'Urban Chic', tag: 'Dama' },
+                { src: '/images/lookbook_americana.jpg', title: 'Moda Americana', tag: 'Tendencia' },
+                { src: '/images/lookbook_exclusiva.jpg', title: 'Colección Exclusiva', tag: 'Premium' },
+                { src: '/images/lookbook_sofisticado.jpg', title: 'Estilo Sofisticado', tag: 'Elegancia' },
               ].map((photo, index) => (
                 <div 
                   key={index} 
