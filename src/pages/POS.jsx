@@ -202,8 +202,9 @@ export default function POS() {
   // 1. Verificación de Roles y Permisos (Admin o Empleado)
   useEffect(() => {
     const checkAuthAndRoles = async () => {
-      if (!currentUser) {
-        navigate('/login?pos=1');
+      // Proteccion de terminal: Requerir autenticacion en cada apertura de ventana
+      if (!currentUser || !sessionStorage.getItem('alina_pos_authenticated')) {
+        navigate('/login?pos=1&fresh=1');
         return;
       }
 

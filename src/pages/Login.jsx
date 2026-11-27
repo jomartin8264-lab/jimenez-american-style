@@ -9,9 +9,10 @@ import useSEO from '../hooks/useSEO';
 const Login = () => {
   const [searchParams] = useSearchParams();
   const isPos = searchParams.get('pos') === '1' || searchParams.get('redirect') === 'pos';
+  const isFresh = searchParams.get('fresh') === '1';
 
   useSEO({
-    title: isPos ? 'Punto de Venta • Tienda Alina' : 'Iniciar Sesión / Registro - Jiménez American Style',
+    title: isPos ? 'Punto de Venta • Acceso de Caja - Tienda Alina' : 'Iniciar Sesión / Registro - Jiménez American Style',
     description: 'Acceso seguro al sistema de punto de venta y tienda de ropa Alina.'
   });
   const [isLogin, setIsLogin] = useState(true);
@@ -26,20 +27,29 @@ const Login = () => {
   const [message, setMessage] = useState('');
   const [loading, setLoading] = useState(false);
   
-  const { currentUser, login, signup, resetPassword } = useAuth();
+  const { currentUser, login, signup, resetPassword, logout } = useAuth();
   const navigate = useNavigate();
 
-  // Si ya hay sesión iniciada en este equipo y venimos en modo POS, entrar directo al Punto de Venta
-  const isLoggingInRef = useRef(false);
+  // Si se abre el POS como nueva ventana (fresh=1), forzar cierre de sesión residual
+  // para que siempre solicite credenciales al empleado o administrador que toma el equipo
+  const initialLogoutDoneRef = useRef(false);
   useEffect(() => {
-    if (isPos && currentUser && !isLoggingInRef.current) {
+    if (isPos && isFresh && !initialLogoutDoneRef.current) {
+      initialLogoutDoneRef.current = true;
+      sessionStorage.removeItem('alina_pos_authenticated');
+      logout().catch(console.error);
+    }
+  }, [isPos, isFresh, logout]);
+
+  // Si ya se autenticó en esta misma sesión de ventana, permitir paso directo
+  useEffect(() => {
+    if (isPos && !isFresh && currentUser && sessionStorage.getItem('alina_pos_authenticated')) {
       navigate('/pos', { replace: true });
     }
-  }, [isPos, currentUser, navigate]);
+  }, [isPos, isFresh, currentUser, navigate]);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    isLoggingInRef.current = true;
     setError('');
     setMessage('');
     setLoading(true);
@@ -47,7 +57,6 @@ const Login = () => {
     if (!isLogin && password !== confirmPassword) {
       setError("Las contraseñas no coinciden.");
       setLoading(false);
-      isLoggingInRef.current = false;
       return;
     }
 
@@ -62,14 +71,14 @@ const Login = () => {
           notes
         });
       }
-      // Redirigir al POS si venía en modo punto de venta, o al inicio web
+      // Marcar autenticación autorizada para esta ventana del Punto de Venta
       if (isPos) {
+        sessionStorage.setItem('alina_pos_authenticated', '1');
         navigate('/pos');
       } else {
         navigate('/');
       }
     } catch (err) {
-      isLoggingInRef.current = false;
       setError('Error al autenticar: ' + err.message);
     }
     setLoading(false);
