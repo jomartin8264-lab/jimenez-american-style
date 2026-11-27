@@ -250,7 +250,10 @@ export default function POS() {
         // RESTRICCIÓN DE SEGURIDAD PARA EMPLEADOS (CELULARES / CASA):
         // Los empleados solo pueden operar el Punto de Venta desde la terminal física local de la tienda (localhost / 127.0.0.1).
         // Si entran por internet o celular, el acceso al POS está reservado exclusivamente para Administradores.
-        const isLocalTerminal = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
+        const isLocalTerminal = window.location.hostname === 'localhost' || 
+                                window.location.hostname === '127.0.0.1' || 
+                                window.location.hostname.startsWith('192.168.') || 
+                                window.location.hostname.startsWith('10.');
         if (!isAdminUser && isEmployeeUser && !isLocalTerminal) {
           alert("🔒 Acceso Restringido: Como empleado, solo puedes usar el Punto de Venta en la computadora de mostrador de la tienda. El acceso remoto o desde celulares está reservado para Administradores.");
           navigate('/admin');
